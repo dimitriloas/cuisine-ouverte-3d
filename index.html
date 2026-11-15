@@ -289,7 +289,7 @@ body.photo{padding:0}
 
   <details class="opt" id="legend-box"><summary>Aménagement <span class="cur"></span></summary>
     <dl>
-      <dt>L droit</dt><dd>Mur droit : frigo pose libre encadré par deux joues de colonne (extrémité du L), lave-vaisselle, évier sur sous-évier 60, meuble 41, angle à porte battante. Retour le long du WC : four sous plaque induction et hotte, meuble 50, joue pleine hauteur côté porte WC. Aucun tiroir ni rangement coulissant : toutes les façades sont à porte battante. Façades et caissons au choix (bleu-gris par défaut)</dd>
+      <dt>L droit</dt><dd>Mur droit : frigo pose libre, lave-vaisselle, évier sur sous-évier 60, meuble 43, angle à porte battante. Retour le long du WC : four sous plaque induction et hotte, meuble 50. Aucun tiroir ni rangement coulissant : toutes les façades sont à porte battante. Façades et caissons au choix (bleu-gris par défaut)</dd>
       <dt>Hauts</dt><dd>Meubles hauts de 70 cm, de 1,45 à 2,15 m, sans corniche (35 cm libres sous le plafond de 2,50 m)</dd>
       <dt>Sous-sol</dt><dd>Porte du sous-sol apparente côté salon (plus de meuble d'angle), passage 73 cm</dd>
       <dt>Buffet</dt><dd>Buffet 1,50 × 0,46 m, hauteur 85 cm, le long du mur côté salon (2 portes, 3 tiroirs, plateau chêne), étagères ouvertes 70 cm contre le mur côté fenêtre</dd>
@@ -795,13 +795,12 @@ function sinkBasin(g,a,b){const c=(a+b)/2;
   const t=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.013,12,28,Math.PI),M.tap);t.rotation.y=Math.PI/2;t.position.set(c,TOP+WT+0.32,0.15);t.castShadow=true;g.add(t);
   cyl(g,0.013,0.05,c,TOP+WT+0.3,0.24,M.tap);cyl(g,0.006,0.08,c+0.035,TOP+WT+0.1,0.06,M.tap,0,Math.PI/2.4);}
 // mur droit : frigo, lave-vaisselle, évier (sous-évier 60), meuble 43, angle — portes battantes uniquement
-endPanel(R,0,-1,WTOP,M.base,0.66);endPanel(R,0.6,1,WTOP,M.base,0.66);   // joues de colonne de part et d'autre du frigo (extrémité du L), du sol au haut des meubles hauts
-U.dishwasher(R,0.62,1.22);U.doors(R,1.22,1.82);U.doors(R,1.82,2.23);U.corner(R,2.23,2.83);
-L(R,0.62,1.27,TOP,TOP+WT,0,0.62,M.worktop);L(R,1.77,2.83,TOP,TOP+WT,0,0.62,M.worktop);sinkBasin(R,1.27,1.77);splash(R,0.62,2.83);
-wallUnits(R,0.62,1.22,UP);wallUnits(R,1.22,1.82,UP);wallUnits(R,1.82,2.23,UP);wallUnits(R,2.23,2.83,UP);
+U.dishwasher(R,0.6,1.2);U.doors(R,1.2,1.8);U.doors(R,1.8,2.23);U.corner(R,2.23,2.83);
+L(R,0.6,1.25,TOP,TOP+WT,0,0.62,M.worktop);L(R,1.75,2.83,TOP,TOP+WT,0,0.62,M.worktop);sinkBasin(R,1.25,1.75);splash(R,0.6,2.83);
+wallUnits(R,0.6,1.2,UP);wallUnits(R,1.2,1.8,UP);wallUnits(R,1.8,2.23,UP);wallUnits(R,2.23,2.83,UP);
 // retour le long du WC
 const B=run(XR,ZB,Math.PI);   // retour le long du WC : cuisson (four sous induction, hotte) + meuble 50
-U.oven(B,0.6,1.2);U.doors(B,1.2,1.7);endPanel(B,1.7,1,WTOP,M.base,0.62);   // joue de finition pleine hauteur côté porte WC
+U.oven(B,0.6,1.2);U.doors(B,1.2,1.7);endPanel(B,1.7,1,TOP+WT,M.base,0.62);
 L(B,0.6,1.72,TOP,TOP+WT,0,0.62,M.worktop);L(B,0.62,1.18,TOP+WT,TOP+WT+0.006,0.04,0.56,M.hob);splash(B,0.0,1.7);
 wallUnits(B,0.35,0.6,UP);hood(B,0.6,1.2);wallUnits(B,1.2,1.7,UP);
 // coin fenêtre / escalier (cuisine ouverte + sans rangement) : angle 90 le long du mur fenêtre (arrêté avant la fenêtre) + meuble 2 portes 100 le long de l'escalier, crédence
@@ -1266,11 +1265,11 @@ function mkRun(id,name,tab,o,th,x){const c=Math.round(Math.cos(th)),s=Math.round
 function planRuns(){const P2=Math.PI/2;
   const runs=[mkRun('R','Mur droit — frigo, lave-vaisselle et évier','Mur droit (évier)',[XR,0.29],-P2,{
     base:[{r:'E6',s:0,e:0.6,k:'free',n:'Réfrigérateur-congélateur pose libre (gris)'},
-      {r:'E5',s:0.62,e:1.22,k:'dw',n:'Façade lave-vaisselle'},{r:'B1',s:1.22,e:1.82,k:'sink',n:'Sous-évier 1 porte 60'},
-      {r:'B2',s:1.82,e:2.23,k:'door',n:'Meuble bas 1 porte 41'},{r:'B3',s:2.23,e:2.83,k:'corner',n:"Meuble bas d'angle, porte battante + étagère"}],
-    panels:[{s:-0.02,e:0,h:WTOP,d:0.66},{s:0.6,e:0.62,h:WTOP,d:0.66}],tops:[{r:'PT1',s:0.62,e:2.83,p0:0,d:0.62}],
-    wall:[{r:'H1',s:0.62,e:1.22,y0:UP},{r:'H2',s:1.22,e:1.82,y0:UP},{r:'H3',s:1.82,e:2.23,y0:UP},{r:'H4',s:2.23,e:2.83,y0:UP}],
-    sink:{r:'E4',s:1.27,e:1.77},
+      {r:'E5',s:0.6,e:1.2,k:'dw',n:'Façade lave-vaisselle'},{r:'B1',s:1.2,e:1.8,k:'sink',n:'Sous-évier 1 porte 60'},
+      {r:'B2',s:1.8,e:2.23,k:'door',n:'Meuble bas 1 porte 43'},{r:'B3',s:2.23,e:2.83,k:'corner',n:"Meuble bas d'angle, porte battante + étagère"}],
+    panels:[],tops:[{r:'PT1',s:0.6,e:2.83,p0:0,d:0.62}],
+    wall:[{r:'H1',s:0.6,e:1.2,y0:UP},{r:'H2',s:1.2,e:1.8,y0:UP},{r:'H3',s:1.8,e:2.23,y0:UP},{r:'H4',s:2.23,e:2.83,y0:UP}],
+    sink:{r:'E4',s:1.25,e:1.75},
     apps:[{r:'E4',n:'Évier 1 cuve inox sous plan + mitigeur (sur B1)',L:50,H:19,P:40,c:'cuve 73 → 92'},
       {r:'E5',n:'Lave-vaisselle tout intégrable (façade assortie), à côté de l\'évier',L:59.8,H:81.5,P:55,c:'0 → 88 (niche 60 × 82 à 88)'},
       {r:'E6',n:'Réfrigérateur-congélateur pose libre, gris (niche de 60 entre gaine et lave-vaisselle)',L:59,H:185,P:65,c:'0 → 185 (dépasse de 3 du plan de travail)'}],
@@ -1278,7 +1277,7 @@ function planRuns(){const P2=Math.PI/2;
    mkRun('B','Retour le long du WC — cuisson','Retour WC (cuisson)',[XR,ZB],Math.PI,{
     base:[{r:'B3',s:0,e:0.6,k:'ghost'},{r:'B4',s:0.6,e:1.2,k:'oven',n:'Meuble four sous plaque (bandeau fixe)'},
       {r:'B5',s:1.2,e:1.7,k:'door',n:'Meuble bas 1 porte 50'}],
-    panels:[{s:1.7,e:1.72,h:WTOP,d:0.62}],tops:[{r:'PT2',s:0.6,e:1.72,p0:0,d:0.62}],
+    panels:[{s:1.7,e:1.72,h:TOP+WT,d:0.62}],tops:[{r:'PT2',s:0.6,e:1.72,p0:0,d:0.62}],
     wall:[{r:'H5',s:0.35,e:0.6,y0:UP},{r:'H6',s:0.6,e:1.2,y0:1.78},{r:'H7',s:1.2,e:1.7,y0:UP}],
     hood:{r:'E3',s:0.6,e:1.2},hob:{r:'E2',s:0.62,e:1.18},
     apps:[{r:'E1',n:'Four encastrable (dans B4)',L:59.5,H:59.5,P:55,c:'28 → 88 (niche 60 × 60)'},
@@ -1357,7 +1356,7 @@ function topView(runs){const d=new Drw(13),C=v=>v*100;
     r.base.forEach(m=>{if(m.k==='ghost')return;const c=P(r,(m.s+m.e)/2,0.3);d.tx(c[0],c[1]+4,m.r,{k:0.7,b:1});});});
   // cotes du bâti
   d.dimH([0,0.9,1.8,2.91,3.19,XR].map(C),C(-0.2)-35,C(-0.2));d.dimH([0,XR].map(C),C(-0.2)-75,C(-0.2));
-  d.dimV([0,0.29,0.89,0.91,1.51,2.11,2.52,ZB].map(C),C(XR+0.2)+35,C(XR+0.2));d.dimV([0,ZB].map(C),C(XR+0.2)+75,C(XR+0.2));
+  d.dimV([0,0.29,0.89,1.49,2.09,2.52,ZB].map(C),C(XR+0.2)+35,C(XR+0.2));d.dimV([0,ZB].map(C),C(XR+0.2)+75,C(XR+0.2));
   d.dimH([XR,2.9,2.3,1.8,1.78].map(C),C(4.73)+35,C(4.73));d.dimH([XR,1.78,0].map(C),C(4.73)+72,C(4.73));
   d.dimV([0,SZ0,SZ1,ZB].map(C),C(-0.2)-38,C(-0.2));d.dimH([0.9,XR].map(C),C(SZ1)+14,null);
   // passages
