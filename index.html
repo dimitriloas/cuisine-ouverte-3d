@@ -313,7 +313,7 @@ body.photo{padding:0}
 
   <details class="opt" id="legend-box"><summary>Aménagement <span class="cur"></span></summary>
     <dl>
-      <dt>L droit</dt><dd>Calé sur le plan BUT Signature (HomeByMe, 13/11/2026). Mur droit : colonne four + micro-ondes 60 (ancienne place du frigo), fileur 3, bas 50 à tiroirs, bas 60 sous plaque + hotte HHOT60, angle BA110D (porte 45 visible). Retour WC : B30, évier B60, B45 (2,00 m, arrêté à 64 cm du mur de l'escalier). Hauts : H30, fileurs FH15 et haut d'angle à pan coupé. Angle fenêtre / escalier : réfrigérateur-congélateur pose libre 59 × 65 × 185, dos au mur fenêtre ; plus de meubles bas ni de plan de travail côté escalier (avec l'option rangement, l'angle est pris par le rangement et le frigo n'est pas affiché). Pas de lave-vaisselle sur le plan BUT</dd>
+      <dt>L droit</dt><dd>Calé sur le plan BUT Signature (HomeByMe, 13/11/2026). Mur droit : colonne four + micro-ondes 60 (ancienne place du frigo), fileur 3, bas 50 à tiroirs, bas 60 sous plaque + hotte HHOT60, angle BA110D (porte 45 visible). Retour WC : B30, évier B60, B45 (2,00 m, arrêté à 64 cm du mur de l'escalier). Hauts : H30, fileurs FH15 et haut d'angle à pan coupé. Angle fenêtre / escalier : réfrigérateur-congélateur pose libre 59 × 65 × 185, dos au mur de l'escalier, porte tournée vers la colonne four ; plus de meubles bas ni de plan de travail côté escalier (avec l'option rangement, l'angle est pris par le rangement et le frigo n'est pas affiché). Pas de lave-vaisselle sur le plan BUT</dd>
       <dt>Hauts</dt><dd>Meubles hauts de 70 cm, de 1,45 à 2,15 m, sans corniche (35 cm libres sous le plafond de 2,50 m)</dd>
       <dt>Sous-sol</dt><dd>Porte du sous-sol apparente côté salon (plus de meuble d'angle), passage 73 cm</dd>
       <dt>Buffet</dt><dd>Buffet 1,50 × 0,46 m, hauteur 85 cm, le long du mur côté salon (2 portes, 3 tiroirs, plateau chêne), étagères ouvertes 70 cm contre le mur côté fenêtre</dd>
@@ -883,7 +883,7 @@ filler(B,0.65,0.795,UP,WTOP,0.37);wallUnits(B,0.795,1.095,UP);wallUnits(B,1.095,
 // coin fenêtre / escalier (sans rangement) : réfrigérateur-congélateur pose libre
 const cornerK=new THREE.Group();scene.add(cornerK);cornerK.visible=false;
 const credHi=new THREE.Group(),credLo=new THREE.Group();cornerK.add(credHi);cornerK.add(credLo);credLo.visible=false;
-const KF=run(SWF,0,0);cornerK.add(KF);freeFridge(KF,0.005,0.595);   // frigo pose libre dans l'angle fenêtre / escalier : dos au mur fenêtre, côté contre le mur de l'escalier (charnières), x 0,985 → 1,575, façade à z 0,65 ; plus de meubles bas ni de plan côté escalier
+const KF=run(SWF,0.6,Math.PI/2);cornerK.add(KF);freeFridge(KF,0.005,0.595);   // frigo pose libre dans l'angle fenêtre / escalier : dos au mur de l'escalier, porte face à la colonne four (x 1,63), z 0,005 → 0,595, charnières côté pièce ; plus de meubles bas ni de plan côté escalier
 // linéaire gauche (contre l'escalier)
 const Lf=run(0.9,2.85,Math.PI/2);Lf.visible=false;   // plus de linéaire contre l'escalier : passage vers la cuisine et radiateur dégagés
 U.drawers(Lf,0,0.6);U.doors(Lf,0.6,1.2);U.doors(Lf,1.2,1.65);endPanel(Lf,0,-1,TOP+WT,M.base,0.62);
@@ -1356,10 +1356,10 @@ function planRuns(){const P2=Math.PI/2;
     sink:{r:'E4',s:1.0,e:1.5},
     apps:[{r:'E4',n:'Évier 1 cuve inox sous plan + mitigeur (sur B5)',L:50,H:19,P:40,c:'cuve 73 → 92'}],
     note:'arrêté à 1,624 m du mur salon : 64 cm du mur de l\'escalier · F2 : fileur FH15 (n°14) · H5 à H8 : H30 (n°15 à 18)'})];
-  if(noRang)runs.push(mkRun('F','Angle fenêtre / escalier — réfrigérateur','Frigo',[SWF,0],0,{
+  if(noRang)runs.push(mkRun('F','Angle fenêtre / escalier — réfrigérateur','Frigo',[SWF,0.6],P2,{
     base:[{r:'E6',s:0.005,e:0.595,k:'free',n:'Réfrigérateur-congélateur pose libre (gris)'}],
     apps:[{r:'E6',n:'Réfrigérateur-congélateur pose libre, gris — angle fenêtre / escalier',L:59,H:185,P:65,c:'0 → 185'}],
-    note:'dos au mur fenêtre, charnières côté mur de l\'escalier · '+Math.round((WX0-SWF-0.595)*100)+' cm jusqu\'à la fenêtre · plus de meubles bas ni de plan côté escalier'}));
+    note:'dos au mur de l\'escalier, porte face à la colonne four · '+Math.round((WX0-SWF-0.65)*100)+' cm jusqu\'à la fenêtre · '+Math.round((XR-0.6-SWF-0.65)*100)+' cm de passage jusqu\'à C1 · plus de meubles bas ni de plan côté escalier'}));
   return runs;}
 // petit moteur de dessin SVG (unité = 1 cm)
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -1430,7 +1430,7 @@ function topView(runs){const d=new Drw(13),C=v=>v*100;
   d.dimV([0,SZ0,SZ1,ZB].map(C),C(-0.2)-38,C(-0.2));d.dimH([SWF,XR].map(C),C(SZ1)+14,null);
   // passages
   if(kTable.visible){d.dimH([0.9,1.4].map(C),C(1.68),null);d.dimH([2.2,2.88].map(C),C(1.68),null);d.dimV([2.0,2.5].map(C),C(2.6),null);}
-  else if(cornerK.visible){d.dimH([SWF+0.595,XR-0.6].map(C),C(0.45),null);d.dimV([0.65,ZB-0.65].map(C),C(1.3),null);}else d.dimH([SWF,XR-0.65].map(C),C(1.68),null);
+  else if(cornerK.visible){d.dimH([SWF+0.65,XR-0.6].map(C),C(0.45),null);d.dimV([0.6,ZB-0.65].map(C),C(1.3),null);}else d.dimH([SWF,XR-0.65].map(C),C(1.68),null);
   d.dimH([SWF,XR-2.0].map(C),C(2.62),null);
   if(island.visible){const x0=1.805,x1=3.805,z0=3.97,z1=4.87;
     d.dimH([x0,x1,4.505].map(C),C(z0)-25,[C(z0),C(z0),null]);d.dimV([z0,z1].map(C),C(x1)+25,C(x1));d.dimV([z1,5.57].map(C),C(3.3),null);
